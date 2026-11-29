@@ -3314,3 +3314,84 @@ button:disabled {
   overflow: auto !important;
 }
 
+/* Fix PDF preview toolbar being cut off */
+.pdf-preview-modal {
+  position: fixed !important;
+  inset: 0 !important;
+  display: flex !important;
+  align-items: stretch !important;
+  justify-content: center !important;
+  padding: 8px !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  z-index: 9999 !important;
+}
+
+.pdf-preview-content {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 auto !important;
+  padding: 10px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+.pdf-preview-header {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+  width: 100% !important;
+  min-height: max-content !important;
+  height: auto !important;
+  padding: 4px 0 8px !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  gap: 8px !important;
+}
+
+.pdf-preview-header .back-to-documents {
+  flex: 0 0 auto !important;
+  min-height: 38px !important;
+  height: auto !important;
+  margin: 0 !important;
+}
+
+.pdf-preview-header h3 {
+  flex: 0 0 auto !important;
+  margin: 4px 0 !important;
+  line-height: 1.4 !important;
+}
+
+.pdf-toolbar {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  min-height: 44px !important;
+  height: auto !important;
+  padding: 5px 0 !important;
+  margin: 0 !important;
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+}
+
+.pdf-toolbar-btn {
+  flex: 0 0 auto !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  line-height: normal !important;
+  margin: 0 !important;
+  transform: none !important;
+}
+
+.pdf-render-container {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  overflow: auto !important;
+}
+
