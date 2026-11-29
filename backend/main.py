@@ -31,14 +31,12 @@ app = FastAPI(
 )
 
 # Allow local and deployed React frontend
-allowed_origins = os.getenv(
-    "CORS_ORIGINS",
-    "http://localhost:5173"
-).split(",")
-
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=allowed_origins,
+    allow_origins=[
+        "http://localhost:5173",
+        "https://documind-ai-frontend-3lzd.onrender.com"
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

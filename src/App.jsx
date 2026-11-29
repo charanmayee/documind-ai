@@ -7,6 +7,8 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import './App.css';
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 pdfjs.GlobalWorkerOptions.workerSrc = new URL(
   'pdfjs-dist/build/pdf.worker.min.mjs',
   import.meta.url
@@ -188,7 +190,7 @@ function App() {
       const formData = new FormData();
       formData.append('file', file);
 
-      const response = await fetch('http://127.0.0.1:8000/upload-pdf', {
+      const response = await fetch(`${API_URL}/upload-pdf`, {
         method: 'POST',
         body: formData
       });
@@ -257,7 +259,7 @@ function App() {
 
       const requestStart = performance.now();
       const response = await fetch(
-        'http://127.0.0.1:8000/ask-question',
+        `${API_URL}/ask-question`,
         {
           method: 'POST',
           headers: {
@@ -306,7 +308,7 @@ function App() {
         chat?.document?.filename || 'Document.pdf';
 
       const response = await fetch(
-        `http://127.0.0.1:8000/preview-pdf/${previewFileId}?filename=${encodeURIComponent(filename)}`
+        `${API_URL}/preview-pdf/${previewFileId}?filename=${encodeURIComponent(filename)}`
       );
 
       if (!response.ok) {
@@ -545,7 +547,7 @@ function App() {
       // Delete the backend PDF only if no other conversation uses it
       if (fileId && !isUsedElsewhere) {
         const response = await fetch(
-          `http://127.0.0.1:8000/delete-pdf/${fileId}`,
+          `${API_URL}/delete-pdf/${fileId}`,
           {
             method: 'DELETE'
           }
@@ -964,7 +966,7 @@ function App() {
                     }}
                   >
                     <Document
-                      file={`http://127.0.0.1:8000/preview-pdf/${previewFileId}?filename=${encodeURIComponent(
+                      file={`${API_URL}/preview-pdf/${previewFileId}?filename=${encodeURIComponent(
                         conversations.find(
                           chat => chat.document?.file_id === previewFileId
                         )?.document?.filename || 'Document.pdf'
