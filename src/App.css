@@ -3472,3 +3472,206 @@ button:disabled {
   }
 }
 
+
+
+/* ==========================================
+   FINAL PDF PREVIEW LAYOUT
+   One compact toolbar row on desktop and mobile
+========================================== */
+
+.pdf-preview-modal {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9999 !important;
+  display: flex !important;
+  align-items: stretch !important;
+  justify-content: center !important;
+  padding: 8px !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+.pdf-preview-content {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 auto !important;
+  padding: 10px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  gap: 6px !important;
+}
+
+.pdf-preview-header {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+  align-items: center !important;
+  justify-items: stretch !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 0 6px !important;
+  gap: 6px !important;
+  overflow: visible !important;
+}
+
+.pdf-preview-header .back-to-documents {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  justify-self: start !important;
+  min-width: 0 !important;
+  min-height: 32px !important;
+  height: 32px !important;
+  margin: 0 !important;
+  padding: 0 9px !important;
+  font-size: 11px !important;
+  white-space: nowrap !important;
+}
+
+.pdf-preview-header h3 {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  justify-self: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 16px !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+}
+
+.pdf-toolbar {
+  grid-column: 1 / -1 !important;
+  grid-row: 2 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 34px !important;
+  height: 34px !important;
+  margin: 0 !important;
+  padding: 1px 0 !important;
+  gap: 4px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  white-space: nowrap !important;
+  scrollbar-width: none !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pdf-toolbar::-webkit-scrollbar {
+  display: none !important;
+}
+
+.pdf-toolbar button,
+.pdf-toolbar .pdf-toolbar-btn {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  margin: 0 !important;
+  padding: 0 8px !important;
+  font-size: 10px !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  transform: none !important;
+}
+
+.pdf-toolbar button.pdf-zoom-btn {
+  flex: 0 0 30px !important;
+  width: 30px !important;
+  min-width: 30px !important;
+  padding: 0 !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+}
+
+.pdf-toolbar .pdf-page-count {
+  flex: 0 0 auto !important;
+  padding: 0 2px !important;
+  font-size: 10px !important;
+  white-space: nowrap !important;
+}
+
+.pdf-render-container {
+  flex: 1 1 0 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  overflow: auto !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+}
+
+@media (max-width: 768px) {
+  .pdf-preview-modal {
+    padding: 5px !important;
+  }
+
+  .pdf-preview-content {
+    padding: 6px !important;
+    gap: 4px !important;
+  }
+
+  .pdf-preview-header {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+    gap: 4px !important;
+    padding-bottom: 4px !important;
+  }
+
+  .pdf-preview-header .back-to-documents {
+    min-height: 28px !important;
+    height: 28px !important;
+    padding: 0 6px !important;
+    font-size: 10px !important;
+  }
+
+  .pdf-preview-header h3 {
+    font-size: 14px !important;
+  }
+
+  .pdf-toolbar {
+    justify-content: flex-start !important;
+    min-height: 31px !important;
+    height: 31px !important;
+    gap: 3px !important;
+  }
+
+  .pdf-toolbar button,
+  .pdf-toolbar .pdf-toolbar-btn {
+    height: 27px !important;
+    min-height: 27px !important;
+    padding: 0 5px !important;
+    font-size: 9px !important;
+  }
+
+  .pdf-toolbar button.pdf-zoom-btn {
+    flex-basis: 27px !important;
+    width: 27px !important;
+    min-width: 27px !important;
+    height: 27px !important;
+    min-height: 27px !important;
+    font-size: 16px !important;
+  }
+
+  .pdf-toolbar .pdf-page-count {
+    font-size: 9px !important;
+    padding: 0 1px !important;
+  }
+}
