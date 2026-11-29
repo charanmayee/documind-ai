@@ -900,8 +900,12 @@ function App() {
 
                     <h3>PDF Preview</h3>
                     <div className="preview-actions">
-                      <button onClick={handleZoomOut}>
-                        − Zoom Out
+                      <button
+                        onClick={handleZoomOut}
+                        title="Zoom Out"
+                        aria-label="Zoom Out"
+                      >
+                        −
                       </button>
 
                       <span>
@@ -910,8 +914,12 @@ function App() {
                           : `${previewZoom}%`}
                       </span>
 
-                      <button onClick={handleZoomIn}>
-                        + Zoom In
+                      <button
+                        onClick={handleZoomIn}
+                        title="Zoom In"
+                        aria-label="Zoom In"
+                      >
+                        +
                       </button>
 
                       <button onClick={handleFitWidth}>

@@ -3197,3 +3197,18 @@ button:disabled {
   margin: 3px 0;
 }
 
+/* Compact Zoom Buttons */
+@media (max-width: 768px) {
+  .preview-actions button[title="Zoom Out"],
+  .preview-actions button[title="Zoom In"] {
+    flex: 0 0 32px !important;
+    width: 32px !important;
+    min-width: 32px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    padding: 4px !important;
+    font-size: 18px !important;
+    font-weight: bold !important;
+  }
+}
+
