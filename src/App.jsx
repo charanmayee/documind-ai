@@ -891,6 +891,7 @@ function App() {
                   }`}
                 >
                   <div className="pdf-preview-header">
+
                     <button
                       className="back-to-documents"
                       onClick={() => setPreviewFileId(null)}
@@ -899,8 +900,10 @@ function App() {
                     </button>
 
                     <h3>PDF Preview</h3>
-                    <div className="preview-actions">
+                    <div className="pdf-toolbar">
+
                       <button
+                        className="pdf-toolbar-btn pdf-zoom-btn"
                         onClick={handleZoomOut}
                         title="Zoom Out"
                         aria-label="Zoom Out"
@@ -908,13 +911,8 @@ function App() {
                         −
                       </button>
 
-                      <span>
-                        {previewZoom === 'page-width'
-                          ? 'Fit to Width'
-                          : `${previewZoom}%`}
-                      </span>
-
                       <button
+                        className="pdf-toolbar-btn pdf-zoom-btn"
                         onClick={handleZoomIn}
                         title="Zoom In"
                         aria-label="Zoom In"
@@ -922,22 +920,27 @@ function App() {
                         +
                       </button>
 
-                      <button onClick={handleFitWidth}>
-                        Fit to Width
+                      <button
+                        className="pdf-toolbar-btn"
+                        onClick={handleFitWidth}
+                      >
+                        Fit Width
                       </button>
 
                       <button
+                        className="pdf-toolbar-btn"
                         onClick={handlePreviousPage}
                         disabled={previewPageNumber <= 1}
                       >
-                        ← Previous
+                        ← Prev
                       </button>
 
-                      <span>
-                        Page {previewPageNumber} of {previewNumPages || 0}
+                      <span className="pdf-page-count">
+                        {previewPageNumber}/{previewNumPages || 0}
                       </span>
 
                       <button
+                        className="pdf-toolbar-btn"
                         onClick={handleNextPage}
                         disabled={previewPageNumber >= previewNumPages}
                       >
@@ -945,20 +948,26 @@ function App() {
                       </button>
 
                       <button
+                        className="pdf-toolbar-btn"
                         onClick={() => setIsFullscreenPreview(prev => !prev)}
                       >
-                        {isFullscreenPreview ? "⛶ Exit Full Screen" : "⛶ Full Screen"}
-                      </button>
-
-                      <button onClick={handleDownloadPreview}>
-                        📥 Download PDF
+                        ⛶ Full Screen
                       </button>
 
                       <button
+                        className="pdf-toolbar-btn"
+                        onClick={handleDownloadPreview}
+                      >
+                        ↓ Download
+                      </button>
+
+                      <button
+                        className="pdf-toolbar-btn"
                         onClick={() => setPreviewFileId(null)}
                       >
                         ✕ Close
                       </button>
+
                     </div>
                   </div>
 
@@ -967,10 +976,13 @@ function App() {
                     className="pdf-render-container"
                     style={{
                       width: '100%',
-                      height: '600px',
+                      flex: '1 1 0',
+                      minHeight: 0,
+                      height: 'auto',
                       overflow: 'auto',
                       display: 'flex',
-                      justifyContent: 'center'
+                      justifyContent: 'center',
+                      alignItems: 'flex-start'
                     }}
                   >
                     <Document

@@ -3212,3 +3212,105 @@ button:disabled {
   }
 }
 
+/* =====================================
+   DOCUMIND AI - COMPACT PDF TOOLBAR
+===================================== */
+
+.pdf-preview-content {
+  display: flex !important;
+  flex-direction: column !important;
+  height: calc(100dvh - 16px) !important;
+  max-height: calc(100dvh - 16px) !important;
+  min-height: 0 !important;
+  padding: 8px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  gap: 8px !important;
+}
+
+.pdf-preview-header {
+  display: flex !important;
+  flex-direction: column !important;
+  flex-shrink: 0 !important;
+  gap: 7px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.pdf-preview-header h3 {
+  margin: 2px 0 !important;
+  text-align: center !important;
+  font-size: 17px !important;
+}
+
+.pdf-preview-header .back-to-documents {
+  min-height: 34px !important;
+  padding: 6px 12px !important;
+  margin: 0 !important;
+}
+
+/* One horizontal toolbar */
+
+.pdf-toolbar {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 5px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  padding: 3px 0 !important;
+  margin: 0 !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scrollbar-width: none !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pdf-toolbar::-webkit-scrollbar {
+  display: none !important;
+}
+
+.pdf-toolbar-btn {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: max-content !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 10px !important;
+  margin: 0 !important;
+  font-size: 11px !important;
+  white-space: nowrap !important;
+  border-radius: 6px !important;
+}
+
+.pdf-toolbar-btn.pdf-zoom-btn {
+  flex: 0 0 32px !important;
+  width: 32px !important;
+  min-width: 32px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  font-size: 19px !important;
+  font-weight: bold !important;
+}
+
+.pdf-page-count {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+  font-size: 11px !important;
+  padding: 0 4px !important;
+}
+
+/* PDF gets all remaining height */
+
+.pdf-render-container {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  overflow: auto !important;
+}
+
