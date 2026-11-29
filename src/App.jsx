@@ -951,7 +951,7 @@ function App() {
                         className="pdf-toolbar-btn"
                         onClick={() => setIsFullscreenPreview(prev => !prev)}
                       >
-                        ⛶ Full Screen
+                        {isFullscreenPreview ? '⛶ Exit Full Screen' : '⛶ Full Screen'}
                       </button>
 
                       <button

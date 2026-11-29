@@ -3395,3 +3395,80 @@ button:disabled {
   overflow: auto !important;
 }
 
+/* PDF Toolbar Visibility Fix - Desktop and Mobile */
+
+.pdf-preview-modal {
+  overflow-y: auto !important;
+  align-items: flex-start !important;
+}
+
+.pdf-preview-content {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0;
+  max-height: calc(100dvh - 50px);
+  overflow: hidden !important;
+}
+
+.pdf-preview-header {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+  flex-shrink: 0 !important;
+  width: 100%;
+}
+
+.pdf-toolbar {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  width: 100%;
+  padding: 8px 0;
+}
+
+.pdf-toolbar button {
+  min-height: 40px !important;
+  padding: 9px 12px !important;
+  flex-shrink: 0;
+}
+
+.pdf-render-container {
+  flex: 1 1 auto !important;
+  min-height: 200px !important;
+  overflow: auto !important;
+}
+
+@media (max-width: 768px) {
+  .pdf-preview-modal {
+    padding: 8px !important;
+    align-items: flex-start !important;
+  }
+
+  .pdf-preview-content {
+    width: 100% !important;
+    max-height: calc(100dvh - 16px) !important;
+    padding: 10px !important;
+  }
+
+  .pdf-toolbar {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .pdf-toolbar button {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 42px !important;
+    font-size: 12px !important;
+    padding: 8px 4px !important;
+  }
+
+  .pdf-render-container {
+    min-height: 200px !important;
+  }
+}
+
