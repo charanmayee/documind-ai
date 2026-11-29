@@ -3071,3 +3071,129 @@ button:disabled {
   }
 }
 
+/* PDF Preview Scrolling Fix */
+
+.pdf-preview-modal {
+  align-items: flex-start;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.pdf-preview-content {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 50px);
+  min-height: 0;
+  margin: auto;
+  overflow: hidden;
+}
+
+.pdf-preview-header {
+  flex-shrink: 0;
+}
+
+.pdf-render-container {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: calc(100dvh - 220px);
+  overflow: auto !important;
+}
+
+@media (max-width: 768px) {
+  .pdf-preview-modal {
+    padding: 8px !important;
+  }
+
+  .pdf-preview-content {
+    max-height: calc(100dvh - 16px) !important;
+  }
+
+  .pdf-render-container {
+    height: calc(100dvh - 260px) !important;
+    max-height: none;
+  }
+}
+
+/* PDF Preview Toolbar Visibility Fix */
+
+.pdf-preview-header {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  overflow: visible;
+}
+
+.preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  overflow: visible;
+}
+
+.preview-actions button {
+  flex: 0 0 auto;
+  min-height: 38px;
+  white-space: nowrap;
+}
+
+.preview-actions span {
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .preview-actions {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px !important;
+  }
+
+  .preview-actions button {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 9px 5px !important;
+    font-size: 12px !important;
+    white-space: normal;
+  }
+
+  .preview-actions span {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+}
+
+/* Fix PDF toolbar being cut off vertically */
+
+.pdf-preview-content {
+  overflow: visible !important;
+}
+
+.pdf-preview-header {
+  position: relative;
+  z-index: 20;
+  flex-shrink: 0;
+  padding-top: 15px;
+  padding-bottom: 15px;
+  overflow: visible !important;
+}
+
+.preview-actions {
+  position: relative;
+  z-index: 21;
+  padding: 8px 0;
+  overflow: visible !important;
+}
+
+.preview-actions button {
+  position: relative;
+  z-index: 22;
+  margin: 3px 0;
+}
+
