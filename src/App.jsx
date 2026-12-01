@@ -38,6 +38,7 @@ function App() {
   const [previewPageNumber, setPreviewPageNumber] = useState(1);
   const [previewContainerWidth, setPreviewContainerWidth] = useState(800);
   const previewContainerRef = useRef(null);
+  const previewPageRefs = useRef([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [recentChatSearch, setRecentChatSearch] = useState('');
   const [sortOption, setSortOption] = useState('newest');
@@ -352,18 +353,31 @@ function App() {
   };
 
   const handlePreviousPage = () => {
-    setPreviewPageNumber(prev => Math.max(prev - 1, 1));
+    setPreviewPageNumber(prev => {
+      const nextPage = Math.max(prev - 1, 1);
+      previewPageRefs.current[nextPage - 1]?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+      return nextPage;
+    });
   };
 
   const handleNextPage = () => {
-    setPreviewPageNumber(prev =>
-      Math.min(prev + 1, previewNumPages || 1)
-    );
+    setPreviewPageNumber(prev => {
+      const nextPage = Math.min(prev + 1, previewNumPages || 1);
+      previewPageRefs.current[nextPage - 1]?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+      return nextPage;
+    });
   };
 
   const onPreviewLoadSuccess = ({ numPages }) => {
     setPreviewNumPages(numPages);
     setPreviewPageNumber(1);
+    previewPageRefs.current = [];
   };
 
   const handleDownloadChat = () => {
@@ -995,16 +1009,29 @@ function App() {
                       onLoadError={(error) => setError(error.message)}
                       loading="Loading PDF..."
                     >
-                      <Page
-                        key={`page_${previewPageNumber}`}
-                        pageNumber={previewPageNumber}
-                        width={
-                          previewZoom === 'page-width'
-                            ? previewContainerWidth - 20
-                            : (previewContainerWidth - 20) *
-                              (Number(previewZoom) / 100)
-                        }
-                      />
+                      {Array.from(
+                        new Array(previewNumPages || 0),
+                        (_, index) => (
+                          <div
+                            className="pdf-page-wrapper"
+                            key={`pdf-page-${index + 1}`}
+                            ref={(element) => {
+                              previewPageRefs.current[index] = element;
+                            }}
+                          >
+                            <Page
+                              pageNumber={index + 1}
+                              width={Math.max(
+                                260,
+                                (previewContainerWidth - 16) *
+                                  (previewZoom === 'page-width'
+                                    ? 1
+                                    : Number(previewZoom) / 100)
+                              )}
+                            />
+                          </div>
+                        )
+                      )}
                     </Document>
                   </div>
                 </div>
@@ -1227,7 +1254,13 @@ function App() {
                 )}
               </div>
 
-              <div className="chat-composer">
+              <form
+                className="chat-composer"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  if (!asking) handleAskQuestion();
+                }}
+              >
                 <textarea
                   placeholder="Ask something about your document..."
                   value={question}
@@ -1245,13 +1278,13 @@ function App() {
                 />
 
                 <button
-                  onClick={handleAskQuestion}
-                  disabled={asking}
+                  type="submit"
+                  disabled={asking || !question.trim()}
                   className="upload-button"
                 >
                   {asking ? 'Thinking...' : 'Ask Gemini'}
                 </button>
-              </div>
+              </form>
 
               {error && (
                 <p style={{ color: '#f87171' }}>{error}</p>
